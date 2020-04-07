@@ -32,3 +32,12 @@ test("no capture or oversubscription, two strict majorities",async t=>{
  await assert.rejects(W.storm(1));await assert.rejects(f.settle(1));await assert.rejects(A.refund(1))
  await f.withdraw();await assert.rejects(f.withdraw());await check()
 })
+test("simulated oracle freezes after partial release, exact even refunds",async t=>{
+ const {f,A,B,W,a,b,at,close,check}=await fixture(t)
+ await A.back(1,{value:62});await B.back(1,{value:38})
+ await at(close);await A.vote(1,true);await at(close+90);await f.settle(1)
+ await W.storm(1);await assert.rejects(B.vote(1,true));await assert.rejects(f.settle(1))
+ await A.refund(1);await assert.rejects(A.refund(1));await B.refund(1)
+ assert.equal(await f.credit(a.address),31n);assert.equal(await f.credit(b.address),19n)
+ await check();await A.withdraw();await B.withdraw();await f.withdraw();await check()
+})
