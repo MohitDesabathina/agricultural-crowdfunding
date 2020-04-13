@@ -41,3 +41,10 @@ test("simulated oracle freezes after partial release, exact even refunds",async 
  assert.equal(await f.credit(a.address),31n);assert.equal(await f.credit(b.address),19n)
  await check();await A.withdraw();await B.withdraw();await f.withdraw();await check()
 })
+test("tie fails, deadline excludes late votes",async t=>{
+ const {f,A,B,a,at,close,check}=await fixture(t)
+ await A.back(1,{value:50});await B.back(1,{value:50})
+ await at(close);await A.vote(1,true);await at(close+90);await assert.rejects(B.vote(1,true))
+ await f.settle(1);await A.refund(1);await B.refund(1)
+ assert.equal(await f.credit(a.address),50n);await check()
+})
