@@ -48,3 +48,10 @@ test("tie fails, deadline excludes late votes",async t=>{
  await f.settle(1);await A.refund(1);await B.refund(1)
  assert.equal(await f.credit(a.address),50n);await check()
 })
+test("underfunded deadline, repeated deposits and ABI",async t=>{
+ const {f,A,a,at,close,check}=await fixture(t)
+ await A.back(1,{value:20});await A.back(1,{value:10})
+ await at(close);await assert.rejects(A.back(1,{value:70}))
+ await f.settle(1);await A.refund(1);await check()
+ assert.equal(decodeParameter('uint256',f.interface.encodeFunctionResult('credit',[await f.credit(a.address)])),30n)
+})
