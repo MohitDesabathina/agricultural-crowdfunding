@@ -21,3 +21,21 @@ test('next block, strict even majority and unreleased claims',()=>{
  assert.equal(review({...f,released:2},340,1).remaining,0)
 })
 function path(){mkdirSync('.runtime',{recursive:true});return mkdtempSync('.runtime/test-')+'/farm.sqlite'}
+test('competing final deposits, failed commit and stale writer',async()=>{
+ const file=path(),lab=await openLab(file)
+ const stale=await openLab(file)
+ const db=new DatabaseSync(file)
+ try{
+ const open={kind:'open',target:100} as const
+ const first=await lab.write('create-01',open)
+ assert.deepEqual(await lab.write('create-01',open),first)
+ await assert.rejects(stale.write('stale-01',open))
+ await assert.rejects(lab.write('create-01',{...open,target:10}))
+ const settled=await Promise.allSettled([1,2].map(actor=>lab.write('deposit-'+actor,{kind:'back',actor,farm:1,amount:60})))
+ assert.equal(settled.filter(r=>r.status==='fulfilled').length,1)
+ db.exec("CREATE TRIGGER fault BEFORE UPDATE ON meta BEGIN SELECT RAISE(ABORT,'fixture'); END;")
+ await assert.rejects(lab.write('final-40',{kind:'back',actor:2,farm:1,amount:40}),/fixture/)
+ const state=await lab.state()
+ assert.equal(state.balance,60);assert.equal(state.farms[0].raised,60)
+ }finally{db.close();await stale.close();await lab.close()}
+})
