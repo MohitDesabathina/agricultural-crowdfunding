@@ -39,3 +39,18 @@ test('competing final deposits, failed commit and stale writer',async()=>{
  assert.equal(state.balance,60);assert.equal(state.farms[0].raised,60)
  }finally{db.close();await stale.close();await lab.close()}
 })
+test('origin, payload validation and persisted HTTP state',async()=>{
+ const file=path()
+ let server=await launch(file,0)
+ const call=(url:string,body:string,origin=server.url)=>fetch(server.url+url,{method:'POST',headers:{'X-Fieldwork':'local','Content-Type':'application/json',Origin:origin},body})
+ try{
+ assert.equal((await call('/state','{}','https://invalid.example')).status,403)
+ assert.equal((await call('/action','{')).status,400)
+ assert.equal((await call('/action','{}')).status,422)
+ assert.equal((await call('/action',JSON.stringify({request:'farm-test',action:{kind:'open',target:60}}))).status,200)
+ await server.close();server=await launch(file,0)
+ const state=await call('/state','{}')
+ assert.equal(state.headers.get('cache-control'),'no-store')
+ assert.equal((await state.json()).farms[0].target,60)
+ }finally{await server.close()}
+})
