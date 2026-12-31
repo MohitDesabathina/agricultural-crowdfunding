@@ -1,4 +1,8 @@
-# Fieldwork
+# Fieldwork · Agricultural Crowdfunding
+
+A Solidity escrow simulation lets backers vote on two funding milestones. A strict majority releases half the target. If a storm ends the campaign after the first release, each backer can reclaim only half of their stake.
+
+[Implementation](contracts/Fieldwork.sol) · [Tests](test/fieldwork.ts) · [Specification](SPEC.md) · [Screenshot](docs/portfolio.png)
 
 Select a backer and choose **Needs action** for outstanding votes, settlements and refunds.
 The approval gap is the first even total strictly above half the target minus recorded support.
@@ -21,3 +25,7 @@ Local users control all simulated roles. The SQLite journal in .runtime/fieldwor
 ## Evidence
 
 Contract tests are in test/fieldwork.ts and journal and HTTP tests in test/storage.ts. Full mode adds scripts/recovery.mjs and scripts/browser.mjs. See docs for screenshots, audit output and raw benchmark observations. On Windows PowerShell 7 run scripts/release.ps1 -Online for reproducibility and clean copies.
+
+## Project history
+
+Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.

@@ -1,3 +1,5 @@
+> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+
 # 08 · Building
 
 Read the portfolio and approval row, confirmed absence of an existing directory and completed the initial specification self-review. Reuse pinned tooling and local launcher patterns from 05. No inherited test results.

@@ -8,3 +8,5 @@ Run node scripts/benchmark.mjs after bootstrap. See docs/raw.json for CPU, logic
 | Gas units | 65915 | 99815 | 99815 |
 
 Compilation, deployment, time control RPCs, SQLite, HTTP and browser rendering are excluded. Timings describe the local Hardhat machine only.
+
+The committed JSON is a snapshot. A new run writes `.runtime/bench-*/raw.json` in a separate directory.
