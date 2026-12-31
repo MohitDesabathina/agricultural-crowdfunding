@@ -2,7 +2,11 @@
 
 A Solidity escrow simulation lets backers vote on two funding milestones. A strict majority releases half the target. If a storm ends the campaign after the first release, each backer can reclaim only half of their stake.
 
-[Implementation](contracts/Fieldwork.sol) · [Tests](test/fieldwork.ts) · [Specification](SPEC.md) · [Screenshot](docs/portfolio.png)
+[Implementation](contracts/Fieldwork.sol) · [Tests](test/fieldwork.ts) · [Specification](SPEC.md) · [Screenshot](docs/portfolio.png) · [CI runs](https://github.com/MohitDesabathina/agricultural-crowdfunding/actions/workflows/ci.yml)
+
+[Regression test](https://github.com/MohitDesabathina/agricultural-crowdfunding/blob/d3e87808a4a3747580682858d1402da2fd493d58/test/fieldwork.ts#L44) · A tied vote fails, and a vote submitted after the deadline cannot change the result.
+
+> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 Select a backer and choose **Needs action** for outstanding votes, settlements and refunds.
 The approval gap is the first even total strictly above half the target minus recorded support.
@@ -25,7 +29,3 @@ Local users control all simulated roles. The SQLite journal in .runtime/fieldwor
 ## Evidence
 
 Contract tests are in test/fieldwork.ts and journal and HTTP tests in test/storage.ts. Full mode adds scripts/recovery.mjs and scripts/browser.mjs. See docs for screenshots, audit output and raw benchmark observations. On Windows PowerShell 7 run scripts/release.ps1 -Online for reproducibility and clean copies.
-
-## Project history
-
-Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
